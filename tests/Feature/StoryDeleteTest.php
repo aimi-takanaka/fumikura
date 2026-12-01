@@ -19,7 +19,7 @@ it('lets the author delete their own story', function () {
 it('forbids deleting a story you do not own', function () {
     $owner = User::factory()->create();
     $intruder = User::factory()->create();
-    $story = Story::factory()->for($owner)->create();
+    $story = Story::factory()->for($owner)->complete()->create();
 
     Livewire::actingAs($intruder)
         ->test('pages::stories.show', ['story' => $story])
